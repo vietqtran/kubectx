@@ -154,6 +154,9 @@ In case of errors, calling `compaudit` might help.
 
 #### bash
 
+Install and load [bash-completion](https://github.com/scop/bash-completion) to
+enable completion of context names containing colons, such as AWS EKS ARNs.
+
 ```bash
 git clone https://github.com/ahmetb/kubectx.git ~/.kubectx
 COMPDIR=$(pkg-config --variable=completionsdir bash-completion)

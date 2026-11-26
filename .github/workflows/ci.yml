@@ -53,6 +53,12 @@ jobs:
         args: release --snapshot --skip publish,snapcraft --clean
     - name: Setup BATS framework
       run: sudo npm install -g bats
+    - name: Setup bash-completion
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y bash-completion
+    - name: Bash completion tests
+      run: bats test/completion.bats
     - name: kubectx (Go) integration tests
       run: COMMAND=./dist/kubectx_linux_amd64_v1/kubectx bats test/kubectx.bats
     - name: kubens (Go) integration tests
